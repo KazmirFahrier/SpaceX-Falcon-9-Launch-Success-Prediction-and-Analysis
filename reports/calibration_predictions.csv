@@ -1,0 +1,151 @@
+Model,Fold,FlightNumber,Actual,Predicted,Probability
+Logistic regression,1,41,1,1,0.845345670099
+Logistic regression,1,42,1,1,0.989774111657
+Logistic regression,1,43,1,1,0.948412228622
+Logistic regression,1,44,1,1,0.969988368155
+Logistic regression,1,45,1,1,0.984482481466
+Logistic regression,1,46,0,1,0.902186567043
+Logistic regression,1,47,0,1,0.991890827827
+Logistic regression,1,48,0,1,0.993862021827
+Logistic regression,1,49,1,1,0.963970174925
+Logistic regression,1,50,1,1,0.922145450455
+Logistic regression,2,51,0,0,0.190373145789
+Logistic regression,2,52,0,0,0.241188856082
+Logistic regression,2,53,1,1,0.678426155015
+Logistic regression,2,54,1,1,0.786320751418
+Logistic regression,2,55,1,1,0.705648269773
+Logistic regression,2,56,1,1,0.697336164726
+Logistic regression,2,57,1,1,0.889396093315
+Logistic regression,2,58,1,1,0.890726259171
+Logistic regression,2,59,1,1,0.893261746306
+Logistic regression,2,60,0,1,0.781615063644
+Logistic regression,3,61,0,0,0.193388641838
+Logistic regression,3,62,1,1,0.837980170303
+Logistic regression,3,63,1,1,0.870200388186
+Logistic regression,3,64,1,1,0.62679211595
+Logistic regression,3,65,1,1,0.875263085788
+Logistic regression,3,66,1,1,0.902473191834
+Logistic regression,3,67,1,1,0.689941327742
+Logistic regression,3,68,0,0,0.233470841051
+Logistic regression,3,69,1,1,0.909964026174
+Logistic regression,3,70,1,1,0.663230997959
+Logistic regression,4,71,1,1,0.809125715745
+Logistic regression,4,72,1,1,0.933191776595
+Logistic regression,4,73,0,1,0.624115191139
+Logistic regression,4,74,1,1,0.929013927607
+Logistic regression,4,75,0,1,0.937314221541
+Logistic regression,4,76,1,1,0.77548648373
+Logistic regression,4,77,0,1,0.983607015898
+Logistic regression,4,78,1,1,0.981810248215
+Logistic regression,4,79,1,1,0.937259684388
+Logistic regression,4,80,1,1,0.949689515809
+Logistic regression,5,81,1,1,0.788736381585
+Logistic regression,5,82,1,1,0.863661595981
+Logistic regression,5,83,1,1,0.882486218277
+Logistic regression,5,84,1,0,0.3685568472
+Logistic regression,5,85,1,1,0.760300096237
+Logistic regression,5,86,1,1,0.947288349971
+Logistic regression,5,87,1,1,0.906377706795
+Logistic regression,5,88,1,1,0.588767239145
+Logistic regression,5,89,1,1,0.823411818397
+Logistic regression,5,90,1,1,0.887621050487
+Calibrated logistic,1,41,1,1,0.907157820662
+Calibrated logistic,1,42,1,1,0.976666158048
+Calibrated logistic,1,43,1,1,0.805549590675
+Calibrated logistic,1,44,1,1,0.965556795476
+Calibrated logistic,1,45,1,1,0.962009329481
+Calibrated logistic,1,46,0,1,0.932317818826
+Calibrated logistic,1,47,0,1,0.909047386204
+Calibrated logistic,1,48,0,1,0.982030248931
+Calibrated logistic,1,49,1,1,0.980697412726
+Calibrated logistic,1,50,1,1,0.951612888524
+Calibrated logistic,2,51,0,1,0.789403130012
+Calibrated logistic,2,52,0,1,0.802203880868
+Calibrated logistic,2,53,1,1,0.811742070748
+Calibrated logistic,2,54,1,1,0.774955979645
+Calibrated logistic,2,55,1,1,0.745270852705
+Calibrated logistic,2,56,1,1,0.809334315393
+Calibrated logistic,2,57,1,1,0.733339800665
+Calibrated logistic,2,58,1,1,0.757922852441
+Calibrated logistic,2,59,1,1,0.651443281546
+Calibrated logistic,2,60,0,1,0.816542583118
+Calibrated logistic,3,61,0,1,0.717767347886
+Calibrated logistic,3,62,1,1,0.775681175282
+Calibrated logistic,3,63,1,1,0.724086782289
+Calibrated logistic,3,64,1,1,0.804094768028
+Calibrated logistic,3,65,1,1,0.791981062599
+Calibrated logistic,3,66,1,1,0.850170455622
+Calibrated logistic,3,67,1,1,0.849550827186
+Calibrated logistic,3,68,0,1,0.780225414434
+Calibrated logistic,3,69,1,1,0.800421029496
+Calibrated logistic,3,70,1,1,0.803950718228
+Calibrated logistic,4,71,1,1,0.595015824079
+Calibrated logistic,4,72,1,0,0.431776900483
+Calibrated logistic,4,73,0,0,0.46583869372
+Calibrated logistic,4,74,1,0,0.458209580669
+Calibrated logistic,4,75,0,0,0.437629846234
+Calibrated logistic,4,76,1,1,0.684687972486
+Calibrated logistic,4,77,0,0,0.43386215982
+Calibrated logistic,4,78,1,0,0.448769000403
+Calibrated logistic,4,79,1,1,0.702539317538
+Calibrated logistic,4,80,1,0,0.43273757263
+Calibrated logistic,5,81,1,1,0.856263395571
+Calibrated logistic,5,82,1,1,0.829153811947
+Calibrated logistic,5,83,1,1,0.849985997266
+Calibrated logistic,5,84,1,1,0.901157436842
+Calibrated logistic,5,85,1,1,0.889326237678
+Calibrated logistic,5,86,1,1,0.866609949019
+Calibrated logistic,5,87,1,1,0.882937595186
+Calibrated logistic,5,88,1,1,0.919049681651
+Calibrated logistic,5,89,1,1,0.868916112803
+Calibrated logistic,5,90,1,1,0.837394849445
+Logistic without class weights,1,41,1,1,0.854497208436
+Logistic without class weights,1,42,1,1,0.990411370823
+Logistic without class weights,1,43,1,1,0.950233462116
+Logistic without class weights,1,44,1,1,0.971720075451
+Logistic without class weights,1,45,1,1,0.985413353139
+Logistic without class weights,1,46,0,1,0.90849934359
+Logistic without class weights,1,47,0,1,0.992275940913
+Logistic without class weights,1,48,0,1,0.99422043376
+Logistic without class weights,1,49,1,1,0.96640008271
+Logistic without class weights,1,50,1,1,0.926754498638
+Logistic without class weights,2,51,0,0,0.235490408949
+Logistic without class weights,2,52,0,0,0.2979552308
+Logistic without class weights,2,53,1,1,0.728197129167
+Logistic without class weights,2,54,1,1,0.827260828552
+Logistic without class weights,2,55,1,1,0.761868871458
+Logistic without class weights,2,56,1,1,0.745574644757
+Logistic without class weights,2,57,1,1,0.913136050765
+Logistic without class weights,2,58,1,1,0.910419631292
+Logistic without class weights,2,59,1,1,0.919994690936
+Logistic without class weights,2,60,0,1,0.822396533111
+Logistic without class weights,3,61,0,0,0.237515759827
+Logistic without class weights,3,62,1,1,0.882988242462
+Logistic without class weights,3,63,1,1,0.90005047112
+Logistic without class weights,3,64,1,1,0.699855367705
+Logistic without class weights,3,65,1,1,0.910691297262
+Logistic without class weights,3,66,1,1,0.924189375779
+Logistic without class weights,3,67,1,1,0.759976412295
+Logistic without class weights,3,68,0,0,0.291801294821
+Logistic without class weights,3,69,1,1,0.937500269343
+Logistic without class weights,3,70,1,1,0.733869710318
+Logistic without class weights,4,71,1,1,0.862606062517
+Logistic without class weights,4,72,1,1,0.953210258173
+Logistic without class weights,4,73,0,1,0.674507514638
+Logistic without class weights,4,74,1,1,0.950418746617
+Logistic without class weights,4,75,0,1,0.955989706493
+Logistic without class weights,4,76,1,1,0.841875948879
+Logistic without class weights,4,77,0,1,0.987331869815
+Logistic without class weights,4,78,1,1,0.986002804799
+Logistic without class weights,4,79,1,1,0.953410375167
+Logistic without class weights,4,80,1,1,0.964371059014
+Logistic without class weights,5,81,1,1,0.85734204623
+Logistic without class weights,5,82,1,1,0.901114011738
+Logistic without class weights,5,83,1,1,0.917441888245
+Logistic without class weights,5,84,1,1,0.523167687317
+Logistic without class weights,5,85,1,1,0.830616494944
+Logistic without class weights,5,86,1,1,0.961665184871
+Logistic without class weights,5,87,1,1,0.934344542466
+Logistic without class weights,5,88,1,1,0.711540842286
+Logistic without class weights,5,89,1,1,0.880898687393
+Logistic without class weights,5,90,1,1,0.917963183087

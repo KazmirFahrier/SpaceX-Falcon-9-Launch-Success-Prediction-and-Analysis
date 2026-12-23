@@ -9,16 +9,45 @@ import plotly.express as px
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, State, dcc, html
 
-from spacex_falcon.analytics import modeling_frame, site_success, yearly_success
+from spacex_falcon.analytics import (
+    modeling_frame,
+    site_success,
+    yearly_outcomes,
+    yearly_success,
+)
 from spacex_falcon.data import load_launch_data, validate_launch_data
 from spacex_falcon.evaluation import (
+    BASELINE_LABELS,
     ExperimentResults,
+    best_learned_model,
+    better_or_worse,
     calibration_table,
     error_analysis,
-    feature_importance,
+    model_row,
     run_experiments,
 )
-from spacex_falcon.model import prediction_record, train_temporal_model
+from spacex_falcon.model import (
+    extrapolation_warnings,
+    input_problems,
+    prediction_record,
+    train_temporal_model,
+)
+from spacex_falcon.outcomes import (
+    FAILED,
+    LANDED,
+    LOST_EARLIER,
+    NO_ATTEMPT,
+    OUTCOME_GROUPS,
+    outcome_group,
+)
+from spacex_falcon.saved import load_saved_experiments
+
+OUTCOME_COLORS = {
+    LANDED: "#257de0",
+    FAILED: "#f47230",
+    NO_ATTEMPT: "#00b894",
+    LOST_EARLIER: "#f2a600",
+}
 
 
 def _percent(value: float) -> str:
@@ -36,12 +65,27 @@ def _comparison_table(comparison: pd.DataFrame) -> list[dict]:
                     f"{_percent(row['BalancedAccuracyCILow'])} to "
                     f"{_percent(row['BalancedAccuracyCIHigh'])}"
                 ),
-                "ROC AUC": _percent(row["ROCAUC"]),
+                "Average of windows": _percent(row["BalancedAccuracyMean"]),
+                "ROC AUC": f"{row['ROCAUC']:.3f}",
                 "Brier": f"{row['Brier']:.3f}",
+                "Log loss": f"{row['LogLoss']:.3f}",
                 "F1": _percent(row["F1"]),
             }
         )
     return rows
+
+
+def _detection_table(detection: pd.DataFrame) -> list[dict]:
+    return [
+        {
+            "Model": row["Model"],
+            "Real landing failures flagged": f"{row['FailedLandingsFlagged']} of "
+            f"{row['FailedLandings']}",
+            "No landing attempt flagged": f"{row['NoAttemptFlagged']} of {row['NoAttempt']}",
+            "Good landings doubted": f"{row['LandingsDoubted']} of {row['Landings']}",
+        }
+        for _, row in detection.iterrows()
+    ]
 
 
 def _html_table(records: list[dict], table_id: str, limit: int | None = None):
@@ -72,23 +116,27 @@ def _diagnostic_figures(
     comparison = experiments.comparison.copy()
     comparison["ErrorPlus"] = comparison["BalancedAccuracyCIHigh"] - comparison["BalancedAccuracy"]
     comparison["ErrorMinus"] = comparison["BalancedAccuracy"] - comparison["BalancedAccuracyCILow"]
-    model_figure = go.Figure(
-        go.Bar(
-            x=comparison["Model"],
-            y=comparison["BalancedAccuracy"],
-            error_y={
-                "type": "data",
-                "array": comparison["ErrorPlus"],
-                "arrayminus": comparison["ErrorMinus"],
-            },
-        )
-    )
-    model_figure.update_layout(
+    comparison["Kind"] = [
+        "Simple reference" if model in BASELINE_LABELS else "Learned model"
+        for model in comparison["Model"]
+    ]
+    model_figure = px.bar(
+        comparison,
+        x="Model",
+        y="BalancedAccuracy",
+        color="Kind",
+        error_y="ErrorPlus",
+        error_y_minus="ErrorMinus",
+        category_orders={
+            "Model": list(comparison["Model"]),
+            "Kind": ["Learned model", "Simple reference"],
+        },
+        color_discrete_map={"Learned model": "#257de0", "Simple reference": "#9aa5b5"},
         title="Out of period balanced accuracy with bootstrap intervals",
-        yaxis={"range": [0, 1], "tickformat": ".0%"},
-        xaxis_title=None,
-        yaxis_title="Balanced accuracy",
+        labels={"BalancedAccuracy": "Balanced accuracy", "Kind": ""},
     )
+    model_figure.update_xaxes(title=None)
+    model_figure.update_yaxes(range=[0, 1], tickformat=".0%")
 
     fold_figure = px.line(
         experiments.folds,
@@ -126,19 +174,20 @@ def _diagnostic_figures(
     )
     ablation_figure.update_yaxes(range=[0, 1], tickformat=".0%")
 
-    importance = feature_importance(data)
     importance_figure = px.bar(
-        importance.sort_values("Importance"),
+        experiments.importance.sort_values("Importance"),
         x="Importance",
         y="Feature",
         orientation="h",
         error_x="ImportanceStd",
-        title="Permutation importance on flights 71 to 80",
+        title="Drop in balanced accuracy when one input is shuffled, all five windows",
     )
     errors = error_analysis(data, experiments.predictions, "Logistic regression")
     errors = errors.copy()
     errors["Date"] = errors["Date"].astype(str)
     errors["Probability"] = errors["Probability"].round(3)
+    errors["PayloadMass"] = errors["PayloadMass"].round().astype(int)
+    errors["Reused"] = errors["Reused"].map({True: "Yes", False: "No"})
     return model_figure, fold_figure, calibration_figure, ablation_figure, importance_figure, errors
 
 
@@ -146,10 +195,16 @@ def create_app(
     data: pd.DataFrame | None = None,
     experiment_results: ExperimentResults | None = None,
 ) -> Dash:
-    """Create a fully initialized analytical Dash application."""
+    """Create a fully initialized analytical Dash application.
+
+    Experiments come from the saved reports when those match the data and the code. Otherwise they
+    are run again, which takes under a minute.
+    """
     validated = load_launch_data() if data is None else validate_launch_data(data)
     launch_data = modeling_frame(validated)
-    experiments = experiment_results or run_experiments(launch_data)
+    experiments = (
+        experiment_results or load_saved_experiments(launch_data) or run_experiments(launch_data)
+    )
     model, report = train_temporal_model(launch_data)
 
     sites = sorted(launch_data["LaunchSite"].dropna().unique())
@@ -158,24 +213,34 @@ def create_app(
     max_payload = int(launch_data["PayloadMass"].max())
     next_flight = int(launch_data["FlightNumber"].max()) + 1
     comparison_rows = _comparison_table(experiments.comparison)
-    best = experiments.comparison.iloc[0]
-    historical_rate = experiments.comparison.loc[
-        experiments.comparison["Model"] == "Historical rate baseline"
-    ].iloc[0]
-    raw_calibration = experiments.calibration.loc[
-        experiments.calibration["Model"] == "Logistic regression"
-    ].iloc[0]
-    sigmoid_calibration = experiments.calibration.loc[
-        experiments.calibration["Model"] == "Calibrated logistic"
-    ].iloc[0]
+    best = best_learned_model(experiments.comparison)
+    rule = model_row(experiments.comparison, "Legs or grid fins rule")
+    historical_rate = model_row(experiments.comparison, "Historical rate baseline")
+    raw_calibration = model_row(experiments.calibration, "Logistic regression")
+    sigmoid_calibration = model_row(experiments.calibration, "Calibrated logistic")
+    brier_change = (raw_calibration["Brier"], sigmoid_calibration["Brier"])
+    log_loss_change = (raw_calibration["LogLoss"], sigmoid_calibration["LogLoss"])
+    groups = outcome_group(launch_data["Outcome"])
+    group_counts = groups.value_counts().reindex(OUTCOME_GROUPS, fill_value=0)
     key_finding_text = (
-        f"{best['Model']} achieved {_percent(best['BalancedAccuracy'])} balanced accuracy "
-        f"across five expanding windows, compared with "
-        f"{_percent(historical_rate['BalancedAccuracy'])} for the historical rate baseline. "
-        "The wide bootstrap interval shows that the 90 launch sample cannot support precise claims."
+        f"Over five expanding windows the best learned model, {best['Model'].lower()}, reaches "
+        f"{_percent(best['BalancedAccuracy'])} balanced accuracy. One rule, that a booster lands "
+        f"if it carries legs or grid fins, reaches {_percent(rule['BalancedAccuracy'])}, and the "
+        f"historical rate reaches {_percent(historical_rate['BalancedAccuracy'])}. The intervals "
+        "of the model and the rule overlap widely, so the sample cannot say which is better."
     )
+    label_text = (
+        f"The course label counts {len(groups) - group_counts[LANDED]} of {len(groups)} launches "
+        f"as unsuccessful. Of these, {group_counts[NO_ATTEMPT]} never tried to land, "
+        f"{group_counts[LOST_EARLIER]} were lost before landing, and {group_counts[FAILED]} tried "
+        "and failed. The models therefore learn mostly which launches were meant to land. The "
+        "table counts what each one flagged in the test windows."
+    )
+    logistic = model_row(experiments.comparison, "Logistic regression")
     report_text = (
-        f"Temporal ROC AUC {_percent(report.roc_auc)}, Brier score {report.brier:.3f}, and "
+        "The estimate comes from logistic regression. In the backtest it had a ROC AUC of "
+        f"{logistic['ROCAUCMean']:.3f} on average within a window, a Brier score of "
+        f"{report.brier:.3f}, and "
         f"balanced accuracy {_percent(report.balanced_accuracy)} with a 95% bootstrap interval "
         f"from {_percent(report.balanced_accuracy_ci_low)} to "
         f"{_percent(report.balanced_accuracy_ci_high)}."
@@ -195,10 +260,22 @@ def create_app(
         x="LaunchYear",
         y="SuccessRate",
         markers=True,
-        title="Landing success increased as the program matured",
+        title="Landing rate by year, with launches that never tried to land counted as zero",
         labels={"LaunchYear": "Launch year", "SuccessRate": "Landing success rate"},
     )
     annual_figure.update_yaxes(range=[0, 1], tickformat=".0%")
+
+    outcome_figure = px.bar(
+        yearly_outcomes(validated),
+        x="LaunchYear",
+        y="Launches",
+        color="OutcomeGroup",
+        category_orders={"OutcomeGroup": list(OUTCOME_GROUPS)},
+        color_discrete_map=OUTCOME_COLORS,
+        title="What happened to the booster, by year",
+        labels={"LaunchYear": "Launch year", "OutcomeGroup": "Outcome"},
+    )
+    outcome_figure.update_traces(marker_line={"color": "white", "width": 2})
 
     site_summary = site_success(validated)
     site_figure = px.bar(
@@ -234,13 +311,28 @@ def create_app(
                             _html_table(comparison_rows, "model-results-table"),
                             html.Section(
                                 [
+                                    html.H2("What the label measures"),
+                                    html.P(label_text),
+                                    _html_table(
+                                        _detection_table(experiments.detection),
+                                        "failure-detection-table",
+                                    ),
+                                ]
+                            ),
+                            html.Section(
+                                [
                                     html.H2("Explicit landing probability"),
                                     html.P(report_text),
-                                    html.Label("Flight number", htmlFor="prediction-flight"),
+                                    html.Label(
+                                        f"Launch number in this dataset (the next one is "
+                                        f"{next_flight})",
+                                        htmlFor="prediction-flight",
+                                    ),
                                     dcc.Input(
                                         id="prediction-flight",
                                         type="number",
                                         min=1,
+                                        step=1,
                                         value=next_flight,
                                     ),
                                     html.Label(
@@ -250,22 +342,26 @@ def create_app(
                                         id="prediction-payload",
                                         type="number",
                                         min=0,
+                                        step="any",
                                         value=int(launch_data["PayloadMass"].median()),
                                     ),
                                     html.Label(
-                                        "Booster prior flights", htmlFor="prediction-prior-flights"
+                                        "Booster flight count, including this launch "
+                                        "(1 is a new booster, more is a reused one)",
+                                        htmlFor="prediction-booster-flights",
                                     ),
                                     dcc.Input(
-                                        id="prediction-prior-flights",
+                                        id="prediction-booster-flights",
                                         type="number",
                                         min=1,
+                                        step=1,
                                         value=1,
                                     ),
                                     html.Label("Launch site", htmlFor="prediction-site"),
                                     dcc.Dropdown(
                                         id="prediction-site",
                                         options=[{"label": site, "value": site} for site in sites],
-                                        value=sites[0],
+                                        value=launch_data["LaunchSite"].mode()[0],
                                         clearable=False,
                                     ),
                                     html.Label("Orbit", htmlFor="prediction-orbit"),
@@ -274,17 +370,16 @@ def create_app(
                                         options=[
                                             {"label": orbit, "value": orbit} for orbit in orbits
                                         ],
-                                        value=orbits[0],
+                                        value=launch_data["Orbit"].mode()[0],
                                         clearable=False,
                                     ),
                                     dcc.Checklist(
                                         id="prediction-options",
                                         options=[
                                             {"label": "Grid fins", "value": "grid_fins"},
-                                            {"label": "Reused booster", "value": "reused"},
                                             {"label": "Landing legs", "value": "legs"},
                                         ],
-                                        value=["grid_fins", "reused", "legs"],
+                                        value=["grid_fins", "legs"],
                                     ),
                                     html.Button(
                                         "Estimate probability",
@@ -293,8 +388,10 @@ def create_app(
                                     ),
                                     html.Output(id="prediction-result"),
                                     html.P(
-                                        "Every model input is shown above. The probability is an "
-                                        "educational estimate and is not operational guidance."
+                                        "Every model input is shown above. The data ends in "
+                                        f"{launch_data['Date'].max():%B %Y}, so the estimate says "
+                                        "nothing about later launches. It is an educational "
+                                        "exercise and not operational guidance."
                                     ),
                                 ]
                             ),
@@ -304,6 +401,7 @@ def create_app(
                         label="Historical Analysis",
                         children=[
                             dcc.Graph(figure=annual_figure),
+                            dcc.Graph(figure=outcome_figure),
                             dcc.Graph(figure=site_figure),
                             html.Label("Filter launch site", htmlFor="site-dropdown"),
                             dcc.Dropdown(
@@ -333,9 +431,12 @@ def create_app(
                             html.P(
                                 f"Sigmoid calibration changed Brier score from "
                                 f"{raw_calibration['Brier']:.3f} to "
-                                f"{sigmoid_calibration['Brier']:.3f}. The uncalibrated logistic "
-                                "model is retained because calibration did not improve squared "
-                                "probability error on the temporal predictions."
+                                f"{sigmoid_calibration['Brier']:.3f} "
+                                f"({better_or_worse(*brier_change)}) and log loss from "
+                                f"{raw_calibration['LogLoss']:.3f} to "
+                                f"{sigmoid_calibration['LogLoss']:.3f} "
+                                f"({better_or_worse(*log_loss_change)}). The application keeps "
+                                "the uncalibrated model."
                             ),
                             dcc.Graph(figure=ablation_figure),
                             dcc.Graph(figure=importance_figure),
@@ -377,7 +478,7 @@ def create_app(
         Input("prediction-button", "n_clicks"),
         State("prediction-flight", "value"),
         State("prediction-payload", "value"),
-        State("prediction-prior-flights", "value"),
+        State("prediction-booster-flights", "value"),
         State("prediction-site", "value"),
         State("prediction-orbit", "value"),
         State("prediction-options", "value"),
@@ -385,37 +486,53 @@ def create_app(
     )
     def predict_landing(
         _clicks: int,
-        flight_number: float,
-        payload_mass: float,
-        booster_prior_flights: float,
+        flight_number: float | None,
+        payload_mass: float | None,
+        booster_flight_count: float | None,
         launch_site: str,
         orbit: str,
         options: list[str] | None,
     ):
-        if any(value is None for value in (flight_number, payload_mass, booster_prior_flights)):
-            return "Enter a flight number, payload mass, and booster flight count."
-        selected = set(options or [])
-        row = prediction_record(
+        problems = input_problems(
             flight_number=flight_number,
             payload_mass=payload_mass,
-            booster_prior_flights=booster_prior_flights,
-            launch_site=launch_site,
-            orbit=orbit,
-            grid_fins="grid_fins" in selected,
-            reused="reused" in selected,
-            legs="legs" in selected,
+            booster_flight_count=booster_flight_count,
+        )
+        if problems:
+            return " ".join(problems)
+        selected = set(options or [])
+        launch = {
+            "flight_number": flight_number,
+            "payload_mass": payload_mass,
+            "booster_flight_count": booster_flight_count,
+            "launch_site": launch_site,
+            "orbit": orbit,
+        }
+        row = prediction_record(
+            **launch, grid_fins="grid_fins" in selected, legs="legs" in selected
         )
         probability = float(model.predict_proba(row)[0, 1])
-        return f"Estimated landing probability: {probability:.1%}"
+        answer = f"Estimated landing probability: {probability:.1%}"
+        warnings = extrapolation_warnings(launch_data, **launch)
+        if warnings:
+            answer += f". This is a guess beyond the data: {'; '.join(warnings)}."
+        return answer
 
     return app
 
 
+def serve(app: Dash) -> None:
+    """Run the development server, reachable from this computer only unless HOST says otherwise."""
+    app.run(
+        debug=False,
+        host=os.getenv("HOST", "127.0.0.1"),
+        port=int(os.getenv("PORT", "8051")),
+    )
+
+
 def main() -> None:
-    """Run the development server."""
-    app = create_app()
-    port = int(os.getenv("PORT", "8051"))
-    app.run(debug=False, host="0.0.0.0", port=port)
+    """Build the application and run the development server."""
+    serve(create_app())
 
 
 if __name__ == "__main__":

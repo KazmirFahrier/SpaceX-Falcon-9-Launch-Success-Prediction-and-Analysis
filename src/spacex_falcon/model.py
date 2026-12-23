@@ -12,6 +12,9 @@ from spacex_falcon.features import DEPLOYMENT_FEATURES
 
 MODEL_FEATURES = DEPLOYMENT_FEATURES.columns
 
+# The backtest never predicts further ahead than this many launches.
+TEST_WINDOW = 10
+
 
 @dataclass(frozen=True)
 class ModelReport:
@@ -57,24 +60,77 @@ def train_temporal_model(data: pd.DataFrame) -> tuple[BaseEstimator, ModelReport
     return model, report
 
 
+def input_problems(
+    *, flight_number: float | None, payload_mass: float | None, booster_flight_count: float | None
+) -> list[str]:
+    """Explain why a launch cannot be scored. An empty list means that it can."""
+    problems = []
+    if flight_number is None or flight_number < 1 or not float(flight_number).is_integer():
+        problems.append("The launch number must be a whole number from 1.")
+    if payload_mass is None or not 0 <= payload_mass < float("inf"):
+        problems.append("The payload mass must be 0 kg or more.")
+    if (
+        booster_flight_count is None
+        or booster_flight_count < 1
+        or not float(booster_flight_count).is_integer()
+    ):
+        problems.append(
+            "The booster flight count must be a whole number from 1, because it includes this "
+            "launch."
+        )
+    return problems
+
+
+def extrapolation_warnings(
+    data: pd.DataFrame,
+    *,
+    flight_number: float,
+    payload_mass: float,
+    booster_flight_count: float,
+    orbit: str,
+    launch_site: str,
+) -> list[str]:
+    """List the ways in which a launch lies outside the launches the model learned from."""
+    warnings = []
+    last_flight = int(data["FlightNumber"].max())
+    if flight_number > last_flight + TEST_WINDOW:
+        warnings.append(
+            f"launch {flight_number:.0f} is more than {TEST_WINDOW} launches after the last one "
+            f"in the data ({last_flight})"
+        )
+    low, high = data["PayloadMass"].min(), data["PayloadMass"].max()
+    if not low <= payload_mass <= high:
+        warnings.append(f"the data only holds payloads from {low:,.0f} to {high:,.0f} kg")
+    most_flights = int(data["Flights"].max())
+    if booster_flight_count > most_flights:
+        warnings.append(f"no booster in the data has flown more than {most_flights} times")
+    seen = data["Orbit"].eq(orbit) & data["LaunchSite"].eq(launch_site)
+    if not seen.any():
+        warnings.append(f"no launch in the data went from {launch_site} to {orbit}")
+    return warnings
+
+
 def prediction_record(
     *,
     flight_number: float,
     payload_mass: float,
-    booster_prior_flights: float,
+    booster_flight_count: float,
     orbit: str,
     launch_site: str,
     grid_fins: bool,
-    reused: bool,
     legs: bool,
 ) -> pd.DataFrame:
-    """Create a fully explicit feature vector for interactive inference."""
+    """Create the feature vector for one launch.
+
+    ``booster_flight_count`` includes the launch itself, as in the source data, so a new booster
+    has a count of 1. A booster is reused exactly when its count is above 1.
+    """
     record = {
         "FlightNumber": flight_number,
         "PayloadMass": payload_mass,
-        "Flights": booster_prior_flights,
+        "Flights": booster_flight_count,
         "GridFins": grid_fins,
-        "Reused": reused,
+        "Reused": booster_flight_count > 1,
         "Legs": legs,
         "Orbit": orbit,
         "LaunchSite": launch_site,

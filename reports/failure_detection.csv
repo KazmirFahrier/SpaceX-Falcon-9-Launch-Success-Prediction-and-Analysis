@@ -1,0 +1,9 @@
+Model,FailedLandingsFlagged,FailedLandings,NoAttemptFlagged,NoAttempt,LandingsDoubted,Landings
+Historical rate baseline,0,3,0,8,0,39
+Time only logistic,0,3,0,8,0,39
+Legs or grid fins rule,0,3,5,8,0,39
+Logistic regression,0,3,4,8,1,39
+Random forest,0,3,5,8,3,39
+Gradient boosting,0,3,3,8,9,39
+Calibrated logistic,2,3,1,8,4,39
+Logistic without class weights,0,3,4,8,0,39
