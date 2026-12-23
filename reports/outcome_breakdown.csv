@@ -1,0 +1,9 @@
+Class,OutcomeGroup,Outcome,Launches
+1,Landed,True ASDS,41
+1,Landed,True RTLS,14
+1,Landed,True Ocean,5
+0,No landing attempt,None None,19
+0,Tried and failed,False ASDS,6
+0,Lost before landing,None ASDS,2
+0,Tried and failed,False Ocean,2
+0,Tried and failed,False RTLS,1

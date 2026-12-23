@@ -1,0 +1,301 @@
+Model,Fold,FlightNumber,Actual,Predicted,Probability
+Historical rate baseline,1,41,1,1,0.525
+Historical rate baseline,1,42,1,1,0.525
+Historical rate baseline,1,43,1,1,0.525
+Historical rate baseline,1,44,1,1,0.525
+Historical rate baseline,1,45,1,1,0.525
+Historical rate baseline,1,46,0,1,0.525
+Historical rate baseline,1,47,0,1,0.525
+Historical rate baseline,1,48,0,1,0.525
+Historical rate baseline,1,49,1,1,0.525
+Historical rate baseline,1,50,1,1,0.525
+Historical rate baseline,2,51,0,1,0.56
+Historical rate baseline,2,52,0,1,0.56
+Historical rate baseline,2,53,1,1,0.56
+Historical rate baseline,2,54,1,1,0.56
+Historical rate baseline,2,55,1,1,0.56
+Historical rate baseline,2,56,1,1,0.56
+Historical rate baseline,2,57,1,1,0.56
+Historical rate baseline,2,58,1,1,0.56
+Historical rate baseline,2,59,1,1,0.56
+Historical rate baseline,2,60,0,1,0.56
+Historical rate baseline,3,61,0,1,0.583333333333
+Historical rate baseline,3,62,1,1,0.583333333333
+Historical rate baseline,3,63,1,1,0.583333333333
+Historical rate baseline,3,64,1,1,0.583333333333
+Historical rate baseline,3,65,1,1,0.583333333333
+Historical rate baseline,3,66,1,1,0.583333333333
+Historical rate baseline,3,67,1,1,0.583333333333
+Historical rate baseline,3,68,0,1,0.583333333333
+Historical rate baseline,3,69,1,1,0.583333333333
+Historical rate baseline,3,70,1,1,0.583333333333
+Historical rate baseline,4,71,1,1,0.614285714286
+Historical rate baseline,4,72,1,1,0.614285714286
+Historical rate baseline,4,73,0,1,0.614285714286
+Historical rate baseline,4,74,1,1,0.614285714286
+Historical rate baseline,4,75,0,1,0.614285714286
+Historical rate baseline,4,76,1,1,0.614285714286
+Historical rate baseline,4,77,0,1,0.614285714286
+Historical rate baseline,4,78,1,1,0.614285714286
+Historical rate baseline,4,79,1,1,0.614285714286
+Historical rate baseline,4,80,1,1,0.614285714286
+Historical rate baseline,5,81,1,1,0.625
+Historical rate baseline,5,82,1,1,0.625
+Historical rate baseline,5,83,1,1,0.625
+Historical rate baseline,5,84,1,1,0.625
+Historical rate baseline,5,85,1,1,0.625
+Historical rate baseline,5,86,1,1,0.625
+Historical rate baseline,5,87,1,1,0.625
+Historical rate baseline,5,88,1,1,0.625
+Historical rate baseline,5,89,1,1,0.625
+Historical rate baseline,5,90,1,1,0.625
+Time only logistic,1,41,1,1,0.889168630402
+Time only logistic,1,42,1,1,0.898635308168
+Time only logistic,1,43,1,1,0.907377617774
+Time only logistic,1,44,1,1,0.915436889002
+Time only logistic,1,45,1,1,0.92285452666
+Time only logistic,1,46,0,1,0.929671496616
+Time only logistic,1,47,0,1,0.935927906427
+Time only logistic,1,48,0,1,0.941662672221
+Time only logistic,1,49,1,1,0.946913262707
+Time only logistic,1,50,1,1,0.951715510858
+Time only logistic,2,51,0,1,0.831572324384
+Time only logistic,2,52,0,1,0.839898344367
+Time only logistic,2,53,1,1,0.847888065362
+Time only logistic,2,54,1,1,0.855547641844
+Time only logistic,2,55,1,1,0.862883894293
+Time only logistic,2,56,1,1,0.86990421861
+Time only logistic,2,57,1,1,0.876616499513
+Time only logistic,2,58,1,1,0.88302902843
+Time only logistic,2,59,1,1,0.889150426281
+Time only logistic,2,60,0,1,0.894989571425
+Time only logistic,3,61,0,1,0.798278218147
+Time only logistic,3,62,1,1,0.805181683446
+Time only logistic,3,63,1,1,0.811904561462
+Time only logistic,3,64,1,1,0.818447753827
+Time only logistic,3,65,1,1,0.8248124444
+Time only logistic,3,66,1,1,0.831000080756
+Time only logistic,3,67,1,1,0.837012355655
+Time only logistic,3,68,0,1,0.842851188605
+Time only logistic,3,69,1,1,0.848518707621
+Time only logistic,3,70,1,1,0.854017231288
+Time only logistic,4,71,1,1,0.805717818282
+Time only logistic,4,72,1,1,0.811604195469
+Time only logistic,4,73,0,1,0.817352655781
+Time only logistic,4,74,1,1,0.822963975556
+Time only logistic,4,75,0,1,0.828439088249
+Time only logistic,4,76,1,1,0.833779074875
+Time only logistic,4,77,0,1,0.838985154467
+Time only logistic,4,78,1,1,0.844058674617
+Time only logistic,4,79,1,1,0.849001102115
+Time only logistic,4,80,1,1,0.853814013752
+Time only logistic,5,81,1,1,0.768190092342
+Time only logistic,5,82,1,1,0.773169737419
+Time only logistic,5,83,1,1,0.778073315164
+Time only logistic,5,84,1,1,0.782900653405
+Time only logistic,5,85,1,1,0.78765164486
+Time only logistic,5,86,1,1,0.79232624526
+Time only logistic,5,87,1,1,0.796924471409
+Time only logistic,5,88,1,1,0.801446399201
+Time only logistic,5,89,1,1,0.805892161595
+Time only logistic,5,90,1,1,0.81026194655
+Legs or grid fins rule,1,41,1,1,0.777777777778
+Legs or grid fins rule,1,42,1,1,0.777777777778
+Legs or grid fins rule,1,43,1,1,0.777777777778
+Legs or grid fins rule,1,44,1,1,0.777777777778
+Legs or grid fins rule,1,45,1,1,0.777777777778
+Legs or grid fins rule,1,46,0,1,0.777777777778
+Legs or grid fins rule,1,47,0,1,0.777777777778
+Legs or grid fins rule,1,48,0,1,0.777777777778
+Legs or grid fins rule,1,49,1,1,0.777777777778
+Legs or grid fins rule,1,50,1,1,0.777777777778
+Legs or grid fins rule,2,51,0,0,0
+Legs or grid fins rule,2,52,0,0,0
+Legs or grid fins rule,2,53,1,1,0.756756756757
+Legs or grid fins rule,2,54,1,1,0.756756756757
+Legs or grid fins rule,2,55,1,1,0.756756756757
+Legs or grid fins rule,2,56,1,1,0.756756756757
+Legs or grid fins rule,2,57,1,1,0.756756756757
+Legs or grid fins rule,2,58,1,1,0.756756756757
+Legs or grid fins rule,2,59,1,1,0.756756756757
+Legs or grid fins rule,2,60,0,1,0.756756756757
+Legs or grid fins rule,3,61,0,0,0
+Legs or grid fins rule,3,62,1,1,0.777777777778
+Legs or grid fins rule,3,63,1,1,0.777777777778
+Legs or grid fins rule,3,64,1,1,0.777777777778
+Legs or grid fins rule,3,65,1,1,0.777777777778
+Legs or grid fins rule,3,66,1,1,0.777777777778
+Legs or grid fins rule,3,67,1,1,0.777777777778
+Legs or grid fins rule,3,68,0,0,0
+Legs or grid fins rule,3,69,1,1,0.777777777778
+Legs or grid fins rule,3,70,1,1,0.777777777778
+Legs or grid fins rule,4,71,1,1,0.811320754717
+Legs or grid fins rule,4,72,1,1,0.811320754717
+Legs or grid fins rule,4,73,0,0,0
+Legs or grid fins rule,4,74,1,1,0.811320754717
+Legs or grid fins rule,4,75,0,1,0.811320754717
+Legs or grid fins rule,4,76,1,1,0.811320754717
+Legs or grid fins rule,4,77,0,1,0.811320754717
+Legs or grid fins rule,4,78,1,1,0.811320754717
+Legs or grid fins rule,4,79,1,1,0.811320754717
+Legs or grid fins rule,4,80,1,1,0.811320754717
+Legs or grid fins rule,5,81,1,1,0.806451612903
+Legs or grid fins rule,5,82,1,1,0.806451612903
+Legs or grid fins rule,5,83,1,1,0.806451612903
+Legs or grid fins rule,5,84,1,1,0.806451612903
+Legs or grid fins rule,5,85,1,1,0.806451612903
+Legs or grid fins rule,5,86,1,1,0.806451612903
+Legs or grid fins rule,5,87,1,1,0.806451612903
+Legs or grid fins rule,5,88,1,1,0.806451612903
+Legs or grid fins rule,5,89,1,1,0.806451612903
+Legs or grid fins rule,5,90,1,1,0.806451612903
+Logistic regression,1,41,1,1,0.845345670099
+Logistic regression,1,42,1,1,0.989774111657
+Logistic regression,1,43,1,1,0.948412228622
+Logistic regression,1,44,1,1,0.969988368155
+Logistic regression,1,45,1,1,0.984482481466
+Logistic regression,1,46,0,1,0.902186567043
+Logistic regression,1,47,0,1,0.991890827827
+Logistic regression,1,48,0,1,0.993862021827
+Logistic regression,1,49,1,1,0.963970174925
+Logistic regression,1,50,1,1,0.922145450455
+Logistic regression,2,51,0,0,0.190373145789
+Logistic regression,2,52,0,0,0.241188856082
+Logistic regression,2,53,1,1,0.678426155015
+Logistic regression,2,54,1,1,0.786320751418
+Logistic regression,2,55,1,1,0.705648269773
+Logistic regression,2,56,1,1,0.697336164726
+Logistic regression,2,57,1,1,0.889396093315
+Logistic regression,2,58,1,1,0.890726259171
+Logistic regression,2,59,1,1,0.893261746306
+Logistic regression,2,60,0,1,0.781615063644
+Logistic regression,3,61,0,0,0.193388641838
+Logistic regression,3,62,1,1,0.837980170303
+Logistic regression,3,63,1,1,0.870200388186
+Logistic regression,3,64,1,1,0.62679211595
+Logistic regression,3,65,1,1,0.875263085788
+Logistic regression,3,66,1,1,0.902473191834
+Logistic regression,3,67,1,1,0.689941327742
+Logistic regression,3,68,0,0,0.233470841051
+Logistic regression,3,69,1,1,0.909964026174
+Logistic regression,3,70,1,1,0.663230997959
+Logistic regression,4,71,1,1,0.809125715745
+Logistic regression,4,72,1,1,0.933191776595
+Logistic regression,4,73,0,1,0.624115191139
+Logistic regression,4,74,1,1,0.929013927607
+Logistic regression,4,75,0,1,0.937314221541
+Logistic regression,4,76,1,1,0.77548648373
+Logistic regression,4,77,0,1,0.983607015898
+Logistic regression,4,78,1,1,0.981810248215
+Logistic regression,4,79,1,1,0.937259684388
+Logistic regression,4,80,1,1,0.949689515809
+Logistic regression,5,81,1,1,0.788736381585
+Logistic regression,5,82,1,1,0.863661595981
+Logistic regression,5,83,1,1,0.882486218277
+Logistic regression,5,84,1,0,0.3685568472
+Logistic regression,5,85,1,1,0.760300096237
+Logistic regression,5,86,1,1,0.947288349971
+Logistic regression,5,87,1,1,0.906377706795
+Logistic regression,5,88,1,1,0.588767239145
+Logistic regression,5,89,1,1,0.823411818397
+Logistic regression,5,90,1,1,0.887621050487
+Random forest,1,41,1,1,0.803850156942
+Random forest,1,42,1,1,0.750171284801
+Random forest,1,43,1,1,0.614369053772
+Random forest,1,44,1,1,0.737032077928
+Random forest,1,45,1,1,0.773689589351
+Random forest,1,46,0,1,0.664890362768
+Random forest,1,47,0,1,0.807997217277
+Random forest,1,48,0,1,0.787341861678
+Random forest,1,49,1,1,0.747214058011
+Random forest,1,50,1,1,0.803850156942
+Random forest,2,51,0,0,0.255803397135
+Random forest,2,52,0,0,0.312946412513
+Random forest,2,53,1,0,0.499995139454
+Random forest,2,54,1,1,0.658978954352
+Random forest,2,55,1,1,0.511061204516
+Random forest,2,56,1,0,0.499995139454
+Random forest,2,57,1,1,0.677191079237
+Random forest,2,58,1,1,0.814816086848
+Random forest,2,59,1,1,0.696222875667
+Random forest,2,60,0,1,0.642677308693
+Random forest,3,61,0,0,0.20867057192
+Random forest,3,62,1,1,0.718622715661
+Random forest,3,63,1,1,0.785031121181
+Random forest,3,64,1,0,0.480681851894
+Random forest,3,65,1,1,0.671807484782
+Random forest,3,66,1,1,0.739780894901
+Random forest,3,67,1,1,0.533960229715
+Random forest,3,68,0,0,0.22093423667
+Random forest,3,69,1,1,0.671807484782
+Random forest,3,70,1,1,0.557778693982
+Random forest,4,71,1,1,0.748787879245
+Random forest,4,72,1,1,0.812535798914
+Random forest,4,73,0,0,0.323354663305
+Random forest,4,74,1,1,0.812535798914
+Random forest,4,75,0,1,0.812535798914
+Random forest,4,76,1,1,0.687919354818
+Random forest,4,77,0,1,0.861873128452
+Random forest,4,78,1,1,0.861873128452
+Random forest,4,79,1,1,0.848991070496
+Random forest,4,80,1,1,0.812535798914
+Random forest,5,81,1,1,0.699409416839
+Random forest,5,82,1,1,0.714381666018
+Random forest,5,83,1,1,0.707581538327
+Random forest,5,84,1,1,0.635293602687
+Random forest,5,85,1,1,0.732243187725
+Random forest,5,86,1,1,0.682836348638
+Random forest,5,87,1,1,0.673560548049
+Random forest,5,88,1,1,0.619537666428
+Random forest,5,89,1,1,0.699409416839
+Random forest,5,90,1,1,0.710595951732
+Gradient boosting,1,41,1,1,0.948469182213
+Gradient boosting,1,42,1,1,0.952305494482
+Gradient boosting,1,43,1,0,0.138364065975
+Gradient boosting,1,44,1,1,0.942127948442
+Gradient boosting,1,45,1,1,0.948469182213
+Gradient boosting,1,46,0,1,0.798923098609
+Gradient boosting,1,47,0,1,0.907037324576
+Gradient boosting,1,48,0,1,0.952305494482
+Gradient boosting,1,49,1,1,0.952305494482
+Gradient boosting,1,50,1,1,0.948469182213
+Gradient boosting,2,51,0,1,0.800304904323
+Gradient boosting,2,52,0,1,0.851740267161
+Gradient boosting,2,53,1,1,0.649957570986
+Gradient boosting,2,54,1,1,0.733413440308
+Gradient boosting,2,55,1,1,0.649957570986
+Gradient boosting,2,56,1,1,0.649957570986
+Gradient boosting,2,57,1,1,0.876232340763
+Gradient boosting,2,58,1,1,0.881614993911
+Gradient boosting,2,59,1,1,0.876232340763
+Gradient boosting,2,60,0,1,0.876412341294
+Gradient boosting,3,61,0,0,0.04814994898
+Gradient boosting,3,62,1,0,0.295052057406
+Gradient boosting,3,63,1,0,0.290713056232
+Gradient boosting,3,64,1,0,0.245114292179
+Gradient boosting,3,65,1,0,0.285173187068
+Gradient boosting,3,66,1,0,0.384293208677
+Gradient boosting,3,67,1,0,0.294260356838
+Gradient boosting,3,68,0,0,0.0326344436658
+Gradient boosting,3,69,1,0,0.285173187068
+Gradient boosting,3,70,1,0,0.261952145543
+Gradient boosting,4,71,1,1,0.916959922405
+Gradient boosting,4,72,1,1,0.923330372238
+Gradient boosting,4,73,0,0,0.056555725453
+Gradient boosting,4,74,1,1,0.923330372238
+Gradient boosting,4,75,0,1,0.923330372238
+Gradient boosting,4,76,1,1,0.908035226097
+Gradient boosting,4,77,0,1,0.952290651775
+Gradient boosting,4,78,1,1,0.952290651775
+Gradient boosting,4,79,1,1,0.942111899578
+Gradient boosting,4,80,1,1,0.923330372238
+Gradient boosting,5,81,1,1,0.890605516454
+Gradient boosting,5,82,1,1,0.910717482963
+Gradient boosting,5,83,1,1,0.890113732695
+Gradient boosting,5,84,1,1,0.827199962365
+Gradient boosting,5,85,1,1,0.897178211559
+Gradient boosting,5,86,1,1,0.892187908683
+Gradient boosting,5,87,1,1,0.892187908683
+Gradient boosting,5,88,1,1,0.825062469948
+Gradient boosting,5,89,1,1,0.890605516454
+Gradient boosting,5,90,1,1,0.910717482963

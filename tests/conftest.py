@@ -16,7 +16,7 @@ def launch_data() -> pd.DataFrame:
                 "PayloadMass": 500 + index * 125,
                 "Orbit": "LEO" if index % 2 else "GTO",
                 "LaunchSite": "Site A" if index % 3 else "Site B",
-                "Outcome": "True ASDS" if index % 2 else "False ASDS",
+                "Outcome": ("False ASDS", "True ASDS", "None None", "True RTLS")[index % 4],
                 "Flights": 1 + index % 5,
                 "GridFins": bool(index % 2),
                 "Reused": bool(index % 3),

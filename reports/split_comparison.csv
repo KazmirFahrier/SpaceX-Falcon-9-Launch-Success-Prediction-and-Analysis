@@ -1,0 +1,7 @@
+Model,Training,ScoredOn,BalancedAccuracy,Lowest,Highest,Runs
+Logistic regression,Shuffled,All launches,0.773125,0.725,0.8,40
+Logistic regression,Shuffled,Test window launches,0.697610722611,0.66317016317,0.727272727273,40
+Logistic regression,Time order,Test window launches,0.668997668998,0.668997668998,0.668997668998,1
+Random forest,Shuffled,All launches,0.795833333333,0.75,0.833333333333,10
+Random forest,Shuffled,Test window launches,0.714452214452,0.701631701632,0.727272727273,10
+Random forest,Time order,Test window launches,0.688811188811,0.688811188811,0.688811188811,1
