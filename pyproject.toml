@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spacex-falcon-landing"
-version = "1.0.0"
+version = "1.1.0"
 description = "Reproducible Falcon 9 first stage landing analysis and dashboard"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -31,6 +31,9 @@ spacex-dashboard = "spacex_falcon.dashboard:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+spacex_falcon = ["assets/*.css"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
