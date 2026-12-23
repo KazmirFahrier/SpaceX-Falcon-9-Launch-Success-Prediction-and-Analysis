@@ -57,7 +57,7 @@ input {
   font: inherit;
 }
 
-button {
+#prediction-button {
   display: block;
   margin: 20px 0 12px;
   padding: 12px 18px;
@@ -70,7 +70,7 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+#prediction-button:hover {
   background: #0f55bc;
 }
 
