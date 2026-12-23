@@ -23,6 +23,7 @@ REQUIRED_COLUMNS = {
     "PayloadMass",
     "Orbit",
     "LaunchSite",
+    "Outcome",
     "Flights",
     "GridFins",
     "Reused",
@@ -65,8 +66,30 @@ def _default_cache_path() -> Path:
     return Path(configured) if configured else Path.cwd() / "data" / "dataset_part_2.csv"
 
 
+def _matches_pinned_digest(content: bytes) -> bool:
+    return sha256(content).hexdigest() == DATA_SHA256
+
+
+def _download() -> bytes:
+    try:
+        response = requests.get(DATA_URL, timeout=30)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise RuntimeError(
+            "Could not download the launch dataset. Check the connection, or set "
+            "SPACEX_DATA_CACHE to a copy of the file that you already have."
+        ) from exc
+    if not _matches_pinned_digest(response.content):
+        raise RuntimeError("The remote dataset has changed. Review it before updating DATA_SHA256.")
+    return response.content
+
+
 def load_launch_data(source: str | Path | None = None) -> pd.DataFrame:
-    """Load launch records from a path, URL, cache, or the documented source."""
+    """Load launch records from a path, URL, cache, or the documented source.
+
+    An explicit ``source`` is only checked against the schema. The cached copy and the download
+    must also match the pinned SHA 256 digest.
+    """
     if source is not None:
         source_text = str(source)
         if source_text.startswith(("http://", "https://")):
@@ -75,22 +98,16 @@ def load_launch_data(source: str | Path | None = None) -> pd.DataFrame:
 
     cache_path = _default_cache_path()
     if cache_path.exists():
-        return validate_launch_data(pd.read_csv(cache_path))
-
-    try:
-        response = requests.get(DATA_URL, timeout=30)
-        response.raise_for_status()
-        digest = sha256(response.content).hexdigest()
-        if digest != DATA_SHA256:
+        content = cache_path.read_bytes()
+        if not _matches_pinned_digest(content):
             raise RuntimeError(
-                "The remote dataset has changed. Review it before updating DATA_SHA256."
+                f"{cache_path} is not the pinned dataset. Delete it to download the file again, "
+                "or pass its path to load_launch_data to use it on purpose."
             )
-        data = validate_launch_data(pd.read_csv(BytesIO(response.content)))
-    except (requests.RequestException, OSError, ValueError) as exc:
-        raise RuntimeError(
-            "Could not retrieve the launch dataset. Set SPACEX_DATA_CACHE to a valid CSV path."
-        ) from exc
+        return validate_launch_data(pd.read_csv(BytesIO(content)))
 
+    content = _download()
+    data = validate_launch_data(pd.read_csv(BytesIO(content)))
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_bytes(response.content)
+    cache_path.write_bytes(content)
     return data
