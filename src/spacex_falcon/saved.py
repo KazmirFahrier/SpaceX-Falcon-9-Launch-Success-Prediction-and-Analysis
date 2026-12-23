@@ -50,7 +50,11 @@ def reports_folder() -> Path:
 
 
 def save_experiments(results: ExperimentResults, data: pd.DataFrame, folder: Path) -> None:
-    """Write every experiment table, with a manifest that says what they were made from."""
+    """Write every experiment table, with a manifest that says what they were made from.
+
+    The scikit-learn version is a record for readers. Loading does not compare it, because every
+    version that the project supports gives the same published table. CI checks that.
+    """
     folder.mkdir(parents=True, exist_ok=True)
     for field in fields(ExperimentResults):
         table = getattr(results, field.name)
