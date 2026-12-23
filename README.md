@@ -156,7 +156,7 @@ read.
 
 ## Run locally
 
-Python 3.10 or newer is required.
+Python 3.11 or newer is required.
 
 ```bash
 python3 -m venv .venv
@@ -171,8 +171,14 @@ the data and the code, and runs the experiments again otherwise. It accepts conn
 computer only. Set `HOST=0.0.0.0` to open it to the network, and `PORT` to change the port.
 
 `requirements.lock` holds exact package versions, and the tracked results were made with the set for
-Python 3.12. Other versions, or another kind of computer, can change the tree models' Brier score
-and log loss from the fourth decimal.
+Python 3.12. The set for Python 3.11 gives the same key result table. Only the probabilities of
+gradient boosting differ, from the fourth decimal of its Brier score.
+
+The project needs scikit-learn 1.9 or newer, which Python 3.10 cannot install. Since that version
+the random forest uses the class weights when it draws the rows for each tree. Versions 1.7 and 1.8
+draw rows evenly and weight them afterwards. They give flight 64, a landing, 50.3% instead of
+48.1%, so the forest scores 0.702 instead of 0.689. That is one launch, and the forest is still
+below the rule.
 
 To regenerate every tracked result and interactive report figure:
 
